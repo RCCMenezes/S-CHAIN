@@ -1,0 +1,5 @@
+*.bat text eol=crlf
+*.csv -text
+*.parquet binary
+*.png binary
+modelos/chronos-2/partes/* binary
