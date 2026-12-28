@@ -1,5 +1,7 @@
 # Previsão de Vendas por armazém com o Chronos-2
 
+[English summary](#english-summary)
+
 Previsão a 6 meses, de **10/2026 a 03/2027**, sobre dados **fictícios** de **Supply Chain** (cadeia de abastecimento): vendas de 368 produtos em 2 armazéns.
 
 O projeto responde a duas perguntas, para cada armazém:
@@ -149,3 +151,57 @@ Para usar outras vendas, substituir os dois ficheiros de `dados/`, com os mesmos
 - **Modelo Chronos-2:** é da **Amazon**, não do autor deste projeto, e tem licença própria, a Apache 2.0 (ver `modelos/chronos-2/LICENSE` e `NOTICE`). A licença MIT não o abrange. Os pesos incluídos são os originais, apenas divididos em partes.
 
 > Ansari et al. (2025). *Chronos-2: From Univariate to Universal Forecasting*. [arXiv:2510.15821](https://arxiv.org/abs/2510.15821)
+
+## English summary
+
+**Six-month sales forecast by warehouse, using Amazon's Chronos-2 model.**
+
+This project forecasts monthly revenue and units sold for 368 products in 2 warehouses (A1 and A2), from 10/2026 to 03/2027. It is an example of how forecasting can support stock replenishment, purchasing and the distribution of products between warehouses. **The data is fictitious Supply Chain data**, covering 02/01/2023 to 30/09/2026.
+
+Numbers use the Portuguese format (1.234,56) and dates are dd/mm/yyyy.
+
+### Why Chronos-2
+
+- **No training needed.** It reads the history of each series and returns the forecast. It was not trained or fine-tuned on this data.
+- **One model for everything.** The same model handles all 1.107 series, with no per-product setup.
+- **Works with short histories.** There are at most 45 months of data, and some products have only 16.
+- **Gives ranges, not just one number.** P50 is the central value. The actual value is expected to fall between P10 and P90 in 80 % of cases, which helps to set safety stock.
+- **Runs locally.** All series were forecast in about 20 seconds without a graphics card.
+- **Open licence** (Apache 2.0).
+
+These reasons are about simplicity and measuring uncertainty. They do not mean it is always the most accurate method.
+
+### Results
+
+Total forecast revenue for the six months (P50), excluding VAT, shipping and credit notes:
+
+| Warehouse | Revenue | Change from the same months a year earlier |
+|---|---|---|
+| A1 | 11.826.118,12 € | +19,16 % |
+| A2 | 8.968.194,12 € | +21,28 % |
+
+### How accurate is it?
+
+The model was tested on 4 past periods of 6 months, seeing only the sales before each one. The error is the sum of absolute deviations divided by actual sales.
+
+| Forecast | Warehouse | Chronos-2 error | 3-month average error | Same month last year error |
+|---|---|---|---|---|
+| Revenue | A1 | 13,30 % | 20,30 % | 22,61 % |
+| Revenue | A2 | 12,55 % | 15,22 % | 18,87 % |
+| Units per product | A1 | 38,95 % | 40,28 % | 43,52 % |
+| Units per product | A2 | 39,85 % | 42,95 % | 47,34 % |
+
+### Limitations
+
+- The error per product and warehouse is high, and the gain over the simple rules is small. Use the P10–P90 range, not just P50.
+- Forecast totals tend to fall below actual sales.
+- The model was only compared with two simple rules.
+- It only knows past sales, not promotions, prices or stock-outs.
+
+### How to run
+
+Python 3.11 is required. On Windows, `INICIAR_APP.bat` opens the dashboard and `PREVER.bat` runs the forecast again. On other systems, use the commands in [Como usar](#como-usar). The dashboard is in Portuguese.
+
+### Licences
+
+The code is under the MIT licence. Chronos-2 belongs to **Amazon** and has its own licence, Apache 2.0.
