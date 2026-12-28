@@ -131,7 +131,8 @@ Para usar outras vendas, substituir os dois ficheiros de `dados/`, com os mesmos
 | `avaliar.py` | Mede o erro no passado |
 | `formatos.py` | Formato único de números, valores e datas |
 | `app.py`, `assets/` | Painel em Dash (biblioteca Python para painéis) |
-| `modelos/chronos-2/` | Modelo Chronos-2 e respetiva licença |
+| `modelos/chronos-2/` | Modelo Chronos-2, da Amazon, e respetiva licença |
+| `LICENSE` | Licença MIT do código |
 | `resultados/` | Previsões, em CSV (Excel) e Parquet, e avaliação, em CSV |
 
 ## Opções e limitações
@@ -142,8 +143,9 @@ Para usar outras vendas, substituir os dois ficheiros de `dados/`, com os mesmos
 - Previsões negativas passam a zero. Os números são cortados a 2 casas, sem arredondar.
 - O modelo só conhece o histórico: não sabe de promoções, preços ou ruturas de stock.
 
-## Licença do modelo
+## Licenças
 
-O Chronos-2 é da Amazon e está sob a licença Apache 2.0 (ver `modelos/chronos-2/LICENSE` e `NOTICE`). Os pesos incluídos são os originais, apenas divididos em partes.
+- **Código deste projeto:** licença MIT (ver `LICENSE`), de Ronaldo.
+- **Modelo Chronos-2:** é da **Amazon**, não do autor deste projeto, e tem licença própria, a Apache 2.0 (ver `modelos/chronos-2/LICENSE` e `NOTICE`). A licença MIT não o abrange. Os pesos incluídos são os originais, apenas divididos em partes.
 
 > Ansari et al. (2025). *Chronos-2: From Univariate to Universal Forecasting*. [arXiv:2510.15821](https://arxiv.org/abs/2510.15821)
